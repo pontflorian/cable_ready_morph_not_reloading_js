@@ -1,0 +1,29 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Posts" %>
+
+<% grouped_comments = Comment.group(:post_id).size %>
+
+<h1>Comments by post (not working with update)</h1>
+<%= cable_ready_updates_for Comment do %>
+  <div data-controller="plot" data-plot-x-value="<%= grouped_comments.keys %>" data-plot-y-value="<%= grouped_comments.values %>"></div>
+<% end %>
+
+<h1>Comments by post (working with update)</h1>
+<%= cable_ready_updates_for Comment do %>
+  <%= turbo_stream.update 'dummy' %>
+  <div data-controller="plot" data-plot-x-value="<%= grouped_comments.keys %>" data-plot-y-value="<%= grouped_comments.values %>"></div>
+<% end %>
+
+<h1>Posts</h1>
+
+<div id="posts">
+  <% @posts.each do |post| %>
+    <%= render post %>
+    <p>
+      <%= link_to "Show this post", post %>
+    </p>
+  <% end %>
+</div>
+
+<%= link_to "New post", new_post_path %>
