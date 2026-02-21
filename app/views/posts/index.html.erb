@@ -4,15 +4,10 @@
 
 <% grouped_comments = Comment.group(:post_id).size %>
 
-<h1>Comments by post (not working with update)</h1>
+<h1>Comments by post</h1>
 <%= cable_ready_updates_for Comment do %>
-  <div data-controller="plot" data-plot-x-value="<%= grouped_comments.keys %>" data-plot-y-value="<%= grouped_comments.values %>"></div>
-<% end %>
-
-<h1>Comments by post (working with update)</h1>
-<%= cable_ready_updates_for Comment do %>
-  <%= turbo_stream.update 'dummy' %>
-  <div data-controller="plot" data-plot-x-value="<%= grouped_comments.keys %>" data-plot-y-value="<%= grouped_comments.values %>"></div>
+  <h2><%= Time.now.iso8601 %></h2>
+  <div data-controller="plot" data-plot-x-value="<%= grouped_comments.keys %>" data-plot-y-value="<%= grouped_comments.values %>" data-plot-timestamp-value="<%= Time.now.iso8601 %>"></div>
 <% end %>
 
 <h1>Posts</h1>
